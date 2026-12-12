@@ -1,0 +1,25 @@
+{
+  "functional": [
+    {"id": "BRQ-01", "text": "The system shall create an Artifact with unique artifactId, required name, required locationURI, optional description, and exactly one ArtifactType."},
+    {"id": "BRQ-02", "text": "ArtifactType shall be restricted to the closed eight-value set (REQUIREMENT_SPEC … INTERFACE_DEFINITION)."},
+    {"id": "BRQ-03", "text": "Subtype attributes for Requirement / Model / Code / Test / Hardware / Document artifacts shall follow the source model; SIMULATION_OUTPUT and INTERFACE_DEFINITION use base Artifact only."},
+    {"id": "BRQ-04", "text": "The system shall store Stakeholder with unique stakeholderId, required name, and optional title, role, affiliation, contactId."},
+    {"id": "BRQ-05", "text": "RequirementArtifact ↔ Stakeholder shall be many-to-many via a junction."},
+    {"id": "BRQ-06", "text": "Each Artifact may have Versions with unique versionId, optional changeComment, required createdBy, and required StructuredTimestamp."},
+    {"id": "BRQ-07", "text": "StructuredTimestamp shall use year, month, day, hour, minute with the stated ranges."},
+    {"id": "BRQ-08", "text": "Create TraceabilityLink with unique linkId, one source, one target, one TraceLinkKind, initial status PROPOSED."},
+    {"id": "BRQ-09", "text": "TraceLinkKind and TraceStatus shall use the closed enumeration sets from the source model."},
+    {"id": "BRQ-10", "text": "Before accepting a proposed link, evaluate isLinkValid(source, target) and reject with an explanation when false."},
+    {"id": "BRQ-11", "text": "Configure TraceabilityRule with unique ruleId and permitted kinds / applicable artifact types."},
+    {"id": "BRQ-12", "text": "Attach TraceEvidence to a link with unique evidenceId, rationale, createdBy, and recordedAt timestamp."},
+    {"id": "BRQ-13", "text": "Allow authorized metadata update and query/filter of artifacts with incident links returned."},
+    {"id": "BRQ-14", "text": "Persist the relational schema with PK/UNIQUE/FK integrity; reject deletes that break references."}
+  ],
+  "nonfunctional": [
+    {"id": "BNFR-01", "text": "Key business identifiers shall be unique."},
+    {"id": "BNFR-02", "text": "Enumeration name columns shall be NOT NULL and UNIQUE."},
+    {"id": "BNFR-03", "text": "contactId shall be UNIQUE when provided."},
+    {"id": "BNFR-04", "text": "The schema shall enforce referential integrity through foreign keys."},
+    {"id": "BNFR-05", "text": "Audit information on Versions and TraceEvidence shall be preserved."}
+  ]
+}

@@ -1,0 +1,15 @@
+Traceability Framework — Project Description (demo excerpt)
+
+Build a repository that keeps engineering artifacts and their relations under one roof.
+Stakeholders register artifacts (requirements, architecture models, source code, tests,
+hardware specs, documents, and related types), attach versions with structured timestamps,
+and create typed traceability links between a source artifact and a target artifact.
+
+Each link starts in status PROPOSED and must be checked with isLinkValid(source, target)
+against configured TraceabilityRule records before it is accepted. Evidence can be attached
+to justify a link. The system must support querying artifacts and their incident links,
+preserve referential integrity in a relational schema, and reject deletes that would break
+existing references.
+
+Closed enumerations are required for ArtifactType, TraceLinkKind, and TraceStatus.
+Do not invent authentication products or numerical availability SLAs that are not stated here.

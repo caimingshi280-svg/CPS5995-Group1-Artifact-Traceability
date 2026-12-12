@@ -1,0 +1,30 @@
+{
+  "mode": "demo",
+  "agent_steps": [
+    {"log": "Loading project description (traceability framework)…", "delay_ms": 400},
+    {"log": "Applying Requirement Agent system prompt…", "delay_ms": 350},
+    {"log": "Drafting testable shall-statements…", "delay_ms": 450},
+    {"log": "Closing enumerations; checking for invented scope…", "delay_ms": 400},
+    {"log": "Structuring FR / NFR payload for channel publish…", "delay_ms": 350}
+  ],
+  "generated_requirements": [
+    {"id": "FR-01", "priority": "High", "text": "The system shall create an Artifact with unique artifactId, required name, required locationURI, optional description, and exactly one ArtifactType."},
+    {"id": "FR-02", "priority": "High", "text": "The system shall restrict ArtifactType to the closed set defined by the project description."},
+    {"id": "FR-03", "priority": "High", "text": "The system shall store Stakeholder records with unique stakeholderId and required name."},
+    {"id": "FR-04", "priority": "High", "text": "The system shall create Versions of an Artifact with StructuredTimestamp and createdBy Stakeholder."},
+    {"id": "FR-05", "priority": "High", "text": "The system shall create a TraceabilityLink with closed TraceLinkKind and initial TraceStatus PROPOSED."},
+    {"id": "FR-06", "priority": "High", "text": "The system shall validate a proposed link with isLinkValid(source, target) and reject failures with a message."},
+    {"id": "FR-07", "priority": "Medium", "text": "The system shall attach TraceEvidence to a link with rationale, creator, and recordedAt timestamp."},
+    {"id": "FR-08", "priority": "Medium", "text": "The system shall allow query of Artifacts by type/keyword and return incident TraceabilityLinks."},
+    {"id": "FR-09", "priority": "High", "text": "The system shall configure TraceabilityRule records used by isLinkValid."},
+    {"id": "FR-10", "priority": "Medium", "text": "The system shall reject deletion of records that are still referenced by links or junctions."},
+    {"id": "NFR-01", "priority": "Quality", "text": "The system shall enforce uniqueness of primary business identifiers."},
+    {"id": "NFR-02", "priority": "Quality", "text": "The system shall enforce foreign-key referential integrity in the relational schema."}
+  ],
+  "decision_sequence": [
+    {"sample_id": "S5-REQ-01", "decision": "Modify", "note": "Rewrite vague manage → concrete create/update"},
+    {"sample_id": "S3-AUTH", "decision": "OUT", "note": "Invented authentication — exclude from baseline"},
+    {"sample_id": "S7-ISO", "decision": "OUT", "note": "Keep five-field StructuredTimestamp"},
+    {"sample_id": "S1-GAP-DEL", "decision": "Add", "note": "Promote referential-delete gap into BRQ-14"}
+  ]
+}

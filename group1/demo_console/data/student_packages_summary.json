@@ -1,0 +1,87 @@
+{
+  "students": [
+    {
+      "id": "Student 1",
+      "scale_label": "10 FR + 4 gaps",
+      "approx_rows": 14,
+      "pattern": "Short first pass; honest gaps kept for later review",
+      "sample_issue": "Vague verbs (manage / support) and missing query / referential-delete"
+    },
+    {
+      "id": "Student 2",
+      "scale_label": "27 IDs",
+      "approx_rows": 27,
+      "pattern": "Structured FR / DIR / NFR with ACTIVE vs SV honesty",
+      "sample_issue": "Some items correctly marked SV (need stakeholder validation)"
+    },
+    {
+      "id": "Student 3",
+      "scale_label": "≈63 review rows",
+      "approx_rows": 63,
+      "pattern": "Largest volume; many OUT extras",
+      "sample_issue": "Invented auth / availability SLA / backup export beyond source"
+    },
+    {
+      "id": "Student 4",
+      "scale_label": "19 rows",
+      "approx_rows": 19,
+      "pattern": "Compact; strong anti-overclaim discipline",
+      "sample_issue": "High fidelity but limited rewritten shall catalogue"
+    },
+    {
+      "id": "Student 5",
+      "scale_label": "30 rows",
+      "approx_rows": 30,
+      "pattern": "Atomic REQs; some etc. / packed items",
+      "sample_issue": "Open enumerations and dual behaviours in one sentence"
+    },
+    {
+      "id": "Student 6",
+      "scale_label": "23 requirements",
+      "approx_rows": 23,
+      "pattern": "Clean consolidated shall-set (primary wording source)",
+      "sample_issue": "Minor isLinkValid wording still needed tightening"
+    },
+    {
+      "id": "Student 7",
+      "scale_label": "65 review rows",
+      "approx_rows": 65,
+      "pattern": "Evidence-tagged; rich acceptance criteria",
+      "sample_issue": "ISO-8601 timestamp proposal conflicts with five-field Instant model"
+    }
+  ],
+  "review_samples": [
+    {
+      "id": "S5-REQ-01",
+      "student": "Student 5",
+      "draft": "The system shall manage artifacts in the repository.",
+      "ai_comment": "“manage” is not testable; specify create / update fields.",
+      "student_comment": "Agree — rewrite with concrete verbs and fields.",
+      "suggested": "Modify → BRQ-01"
+    },
+    {
+      "id": "S3-AUTH",
+      "student": "Student 3",
+      "draft": "The system shall provide user login and role-based authentication.",
+      "ai_comment": "Authentication is not stated in the project description.",
+      "student_comment": "Student package still accepted a login FR.",
+      "suggested": "OUT — do not baseline"
+    },
+    {
+      "id": "S7-ISO",
+      "student": "Student 7",
+      "draft": "Replace StructuredTimestamp with a single ISO-8601 field.",
+      "ai_comment": "Conflicts with the five-field timestamp in the source model.",
+      "student_comment": "Needs stakeholder decision or revert.",
+      "suggested": "OUT — keep BRQ-07 five fields"
+    },
+    {
+      "id": "S1-GAP-DEL",
+      "student": "Student 1",
+      "draft": "(named gap) Reject delete when Artifact is still referenced by a link.",
+      "ai_comment": "(gap noted — no fabricated shall)",
+      "student_comment": "Add explicit referential-delete rule.",
+      "suggested": "Add → BRQ-14"
+    }
+  ]
+}
